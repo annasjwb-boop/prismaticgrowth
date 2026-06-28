@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loam — Seeding the Farming Renaissance</title>
+<meta name="description" content="We grow the world's core crops on ultra-deep, living topsoil — rebuilding soil feet at a time, retiring pesticides, and seeding a new economy for agriculture.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..600&family=Hanken+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#17120D; --soil-900:#241A11; --soil-700:#3E2C1B; --soil-500:#6B4E30;
+  --clay:#A87045; --chloro:#3F541E; --chloro-bright:#7A9A35; --wheat:#C9A24B;
+  --paper:#F4EFE4; --paper-2:#EAE2D1; --card:#FCF9F2;
+  --line:rgba(23,18,13,.14); --line-strong:rgba(23,18,13,.30);
+  --on-dark:#F1E9D8; --on-dark-dim:rgba(241,233,216,.66);
+  --maxw:1240px; --gut:clamp(20px,5vw,64px);
+  --serif:"Fraunces",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:clamp(16.5px,1.05vw,18.5px);line-height:1.62;-webkit-font-smoothing:antialiased;
+  font-weight:380;letter-spacing:.005em}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.mono{font-family:var(--mono)}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.04;
+  letter-spacing:-.018em;font-optical-sizing:auto}
+.display{font-size:clamp(2.7rem,6.6vw,5.6rem);font-weight:600;line-height:.98;letter-spacing:-.028em}
+.h-sec{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:600;letter-spacing:-.02em}
+.h-sub{font-size:clamp(1.45rem,2.4vw,2.1rem);font-weight:600}
+.lede{font-size:clamp(1.18rem,1.7vw,1.5rem);line-height:1.5;font-weight:400;
+  letter-spacing:-.005em;color:#352818}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--soil-500)}
+.eyebrow .tick{color:var(--chloro-bright);margin-right:.6em}
+.serif-em{font-family:var(--serif);font-style:italic;font-weight:400}
+p+p{margin-top:1.05em}
+.measure{max-width:65ch}
+.measure-tight{max-width:54ch}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(244,239,228,.86);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-head.on-dark{background:rgba(23,18,13,.7);border-bottom-color:rgba(241,233,216,.16)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;
+  height:70px;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.brand svg{width:30px;height:30px;display:block}
+.brand .name{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.02em;line-height:1}
+.brand .tag{font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--soil-500);margin-top:3px}
+.on-dark .brand .name{color:var(--on-dark)} .on-dark .brand .tag{color:var(--on-dark-dim)}
+.navlinks{display:flex;align-items:center;gap:6px;list-style:none}
+.navlinks a{text-decoration:none;font-size:.94rem;font-weight:500;padding:9px 14px;border-radius:100px;
+  color:#403021;letter-spacing:-.005em;transition:background .2s,color .2s}
+.navlinks a:hover{background:rgba(23,18,13,.06)}
+.navlinks a.active{color:var(--ink)} .navlinks a.active::after{content:"";display:block;height:2px;
+  background:var(--chloro-bright);margin:3px 14px 0;border-radius:2px}
+.on-dark .navlinks a{color:var(--on-dark-dim)} .on-dark .navlinks a:hover{background:rgba(241,233,216,.1);color:var(--on-dark)}
+.on-dark .navlinks a.active{color:var(--on-dark)}
+.nav-cta{font-family:var(--sans);font-weight:600;font-size:.92rem;text-decoration:none;
+  background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:100px;
+  transition:transform .2s,background .2s}
+.nav-cta:hover{background:var(--chloro);transform:translateY(-1px)}
+.on-dark .nav-cta{background:var(--wheat);color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-strong);border-radius:8px;
+  width:42px;height:38px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.on-dark .menu-btn{color:var(--on-dark);border-color:rgba(241,233,216,.3)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--sans);font-weight:600;
+  font-size:.98rem;text-decoration:none;padding:13px 24px;border-radius:100px;cursor:pointer;
+  border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s,color .2s}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-fill{background:var(--ink);color:var(--paper)}
+.btn-fill:hover{background:var(--chloro);transform:translateY(-1px)}
+.btn-gold{background:var(--wheat);color:var(--ink)} .btn-gold:hover{background:#d8b461;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(23,18,13,.04)}
+.on-dark-sec .btn-ghost{color:var(--on-dark);border-color:rgba(241,233,216,.32)}
+.on-dark-sec .btn-ghost:hover{border-color:var(--on-dark);background:rgba(241,233,216,.07)}
+
+/* ---------- sections ---------- */
+.section{padding-block:clamp(64px,9vw,128px)}
+.section-sm{padding-block:clamp(48px,6vw,84px)}
+.dark{background:var(--soil-900);color:var(--on-dark)}
+.dark h1,.dark h2,.dark h3{color:var(--on-dark)}
+.dark .lede,.deep .lede{color:rgba(241,233,216,.84)} .dark .eyebrow{color:var(--wheat)}
+.dark .eyebrow .tick{color:var(--chloro-bright)}
+.deep{background:var(--ink);color:var(--on-dark)}
+.deep h1,.deep h2,.deep h3{color:var(--on-dark)}
+.band-rule{height:1px;background:var(--line);border:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--ink);color:var(--on-dark);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);
+  align-items:center;min-height:min(86vh,760px);padding-block:clamp(56px,8vw,96px)}
+.hero h1{color:var(--on-dark)}
+.hero .lede{color:var(--on-dark-dim);margin-top:1.4rem;max-width:46ch}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:2.2rem}
+.hero-art{position:relative}
+.hero-profile{width:100%;height:auto;max-height:620px;display:block;
+  filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+.hero-eyebrow{margin-bottom:1.5rem}
+
+/* page hero (interior) */
+.phero{background:var(--soil-900);color:var(--on-dark);position:relative;overflow:hidden}
+.phero-inner{padding-block:clamp(64px,9vw,120px);position:relative;z-index:2}
+.phero h1{color:var(--on-dark);max-width:16ch}
+.phero .lede{color:var(--on-dark-dim);margin-top:1.3rem;max-width:60ch}
+.phero-rail{position:absolute;top:0;right:var(--gut);height:100%;width:84px;opacity:.9;z-index:1}
+@media(max-width:760px){.phero-rail{display:none}}
+
+/* ---------- stat callouts ---------- */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--paper);padding:30px 26px}
+.dark .stat,.deep .stat{background:var(--soil-900)} .dark .stat-row,.deep .stat-row{background:rgba(241,233,216,.14);border-color:rgba(241,233,216,.14)}
+.stat .num{font-family:var(--serif);font-size:clamp(2.5rem,4.6vw,3.7rem);font-weight:600;
+  line-height:.95;letter-spacing:-.03em;color:var(--ink)}
+.dark .stat .num,.deep .stat .num{color:var(--wheat)}
+.stat .num .u{font-size:.42em;font-family:var(--mono);font-weight:500;color:var(--chloro);letter-spacing:0;vertical-align:.45em;margin-left:.15em}
+.dark .stat .num .u,.deep .stat .num .u{color:var(--chloro-bright)}
+.stat .lab{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;line-height:1.5;
+  margin-top:14px;color:var(--soil-500)}
+.dark .stat .lab,.deep .stat .lab{color:var(--on-dark-dim)}
+
+/* ---------- cards ---------- */
+.cards{display:grid;gap:24px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:32px 30px;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(23,18,13,.1);border-color:var(--line-strong)}
+.card .knum{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--chloro-bright);
+  text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.card .knum::before{content:"";width:26px;height:2px;background:var(--chloro-bright)}
+.card h3{font-size:1.5rem;margin-bottom:.5rem}
+.card p{font-size:.98rem;color:#473727}
+.card .ico{width:46px;height:46px;margin-bottom:20px;color:var(--chloro)}
+
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.split.rev .split-media{order:2}
+.split-media{position:relative}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split.rev .split-media{order:0}}
+
+/* numbered process / streams */
+.stream{border-top:1px solid var(--line);padding-top:34px;margin-top:34px;
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,54px)}
+.stream:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.stream .sx{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;color:var(--chloro-bright);
+  padding-top:.5rem}
+.stream .sx b{display:block;font-family:var(--serif);font-size:3.4rem;font-weight:600;color:var(--ink);
+  letter-spacing:-.03em;line-height:.9;margin-top:6px}
+.stream h3{font-size:1.7rem;margin-bottom:.7rem}
+.stream .meas{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;background:var(--paper-2);
+  border:1px solid var(--line);padding:5px 11px;border-radius:100px;color:var(--soil-500)}
+@media(max-width:680px){.stream{grid-template-columns:1fr;gap:14px}.stream .sx b{font-size:2.6rem}}
+
+/* milestones timeline */
+.miles{display:grid;gap:0}
+.mile{display:grid;grid-template-columns:160px 1fr;gap:clamp(20px,4vw,48px);
+  padding:30px 0;border-top:1px solid rgba(241,233,216,.18)}
+.mile:last-child{border-bottom:1px solid rgba(241,233,216,.18)}
+.mile .yr{font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;color:var(--wheat);padding-top:6px}
+.mile h3{font-size:1.45rem;color:var(--on-dark)}
+.mile p{color:var(--on-dark-dim);margin-top:.5rem;font-size:1rem}
+@media(max-width:680px){.mile{grid-template-columns:1fr;gap:8px}}
+
+/* pull quote */
+.pull{font-family:var(--serif);font-size:clamp(1.7rem,3.3vw,2.9rem);line-height:1.18;
+  font-weight:400;letter-spacing:-.02em;max-width:20ch}
+.pull .hl{font-style:italic;color:var(--chloro)}
+.dark .pull .hl,.deep .pull .hl{color:var(--wheat)}
+
+/* table */
+.budget{width:100%;border-collapse:collapse;font-size:.92rem}
+.budget th,.budget td{text-align:right;padding:13px 14px;border-bottom:1px solid rgba(241,233,216,.16)}
+.budget th:first-child,.budget td:first-child{text-align:left}
+.budget thead th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--wheat);font-weight:500}
+.budget tbody td{font-family:var(--mono);color:var(--on-dark-dim)}
+.budget tbody td:first-child{font-family:var(--sans);color:var(--on-dark);font-weight:500}
+.budget tfoot td{font-family:var(--mono);font-weight:700;color:var(--on-dark);border-top:2px solid rgba(241,233,216,.4);border-bottom:0;padding-top:16px}
+.budget-wrap{overflow-x:auto}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.person{border-top:2px solid var(--ink);padding-top:16px}
+.person .role{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--chloro-bright);margin-bottom:8px}
+.person h4{font-family:var(--serif);font-size:1.3rem;font-weight:600;margin-bottom:.4rem}
+.person p{font-size:.92rem;color:#4a3a2a}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.partner{background:var(--card);padding:26px 24px}
+.partner .pn{font-family:var(--serif);font-size:1.25rem;font-weight:600;margin-bottom:4px;color:var(--ink)}
+.partner .pm{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--chloro-bright);text-transform:uppercase;margin-bottom:12px}
+.partner p{font-size:.9rem;color:#4a3a2a}
+
+/* involve paths */
+.paths{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-strong);border:1px solid var(--line-strong)}
+@media(max-width:760px){.paths{grid-template-columns:1fr}}
+.path{background:var(--paper);padding:clamp(28px,4vw,44px);transition:background .25s}
+.path:hover{background:var(--card)}
+.path .pk{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--chloro);margin-bottom:14px}
+.path h3{font-size:1.7rem;margin-bottom:.6rem}
+.path p{font-size:.98rem;color:#473727;margin-bottom:1.2rem}
+.path .lnk{font-family:var(--sans);font-weight:600;font-size:.95rem;text-decoration:none;
+  color:var(--ink);display:inline-flex;align-items:center;gap:.5em;border-bottom:2px solid var(--wheat);padding-bottom:2px}
+.path .lnk:hover{gap:.8em}
+
+/* cta band */
+.cta-band{background:var(--chloro);color:var(--on-dark);position:relative;overflow:hidden}
+.cta-band h2{color:#F4EFE4}
+.cta-band .lede{color:rgba(244,239,228,.82)}
+
+/* footer */
+.foot{background:var(--ink);color:var(--on-dark-dim);padding-block:clamp(56px,7vw,90px) 40px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:44px;
+  border-bottom:1px solid rgba(241,233,216,.15)}
+.foot h5{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--wheat);margin-bottom:16px;font-weight:500}
+.foot ul{list-style:none}.foot li{margin-bottom:9px}
+.foot a{text-decoration:none;color:var(--on-dark-dim);font-size:.95rem;transition:color .2s}
+.foot a:hover{color:var(--on-dark)}
+.foot .brand .name{color:var(--on-dark)}
+.foot-blurb{font-size:.95rem;max-width:34ch;margin-top:18px;color:var(--on-dark-dim)}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:rgba(241,233,216,.5)}
+@media(max-width:760px){.foot-top{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.foot-top{grid-template-columns:1fr}}
+
+/* misc */
+.kicker-list{list-style:none;display:grid;gap:18px}
+.kicker-list li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.kicker-list .dot{width:11px;height:11px;border-radius:50%;background:var(--chloro-bright);margin-top:9px;flex-shrink:0}
+.kicker-list b{font-family:var(--serif);font-weight:600}
+.note{font-family:var(--mono);font-size:.74rem;letter-spacing:.02em;color:var(--soil-500)}
+.tag-pill{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--chloro);border:1px solid var(--line);border-radius:100px;padding:5px 13px}
+.two-col-txt{column-count:2;column-gap:48px}
+@media(max-width:760px){.two-col-txt{column-count:1}}
+.grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,40px)}
+.center{text-align:center} .mt-s{margin-top:1.2rem}.mt-m{margin-top:2.2rem}.mt-l{margin-top:3.4rem}
+
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .hero-art{max-width:360px;margin:8px auto 0}
+  .cards.c3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .grid-12{grid-template-columns:1fr}
+  .grid-12>*{grid-column:1 / -1 !important}
+}
+@media(max-width:680px){
+  .cards.c3,.cards.c2{grid-template-columns:1fr}
+  .navlinks,.nav-cta{display:none}
+  .navlinks.open{display:flex;position:fixed;inset:70px 0 auto 0;flex-direction:column;
+    background:var(--ink);padding:18px var(--gut);gap:4px;border-bottom:1px solid rgba(241,233,216,.2)}
+  .navlinks.open a{color:var(--on-dark);width:100%}
+  .menu-btn{display:flex}
+  .foot-bot{flex-direction:column}
+}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card,.nav-cta{transition:none}
+}
+:focus-visible{outline:3px solid var(--chloro-bright);outline-offset:3px;border-radius:3px}
+</style>
+</head>
+<body>
+<style>[hidden]{display:none!important}main.route{display:block}</style>
+
+<header class="site-head on-dark">
+  <nav class="nav">
+    <a class="brand" href="#home" data-route="home" aria-label="Loam home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="20" width="30" height="11" rx="2" fill="#6B4E30"/><rect x="1" y="24.5" width="30" height="6.5" rx="2" fill="#3E2C1B"/><path d="M16 21V9" stroke="#7A9A35" stroke-width="2.2" stroke-linecap="round"/><path d="M16 13c-3.4-.3-5.6-2.9-5.4-6.6 3.4.3 5.6 2.9 5.4 6.6Z" fill="#7A9A35"/><path d="M16 11c3-.3 5-2.6 4.8-5.8C17.8 5.5 15.8 7.8 16 11Z" fill="#3F541E"/><circle cx="16" cy="23" r="1.7" fill="#C9A24B"/></svg>
+      <span><span class="name">Loam</span><br><span class="tag">Seeding the Farming Renaissance</span></span>
+    </a>
+    <ul class="navlinks" id="nav">
+      <li><a href="#research" data-route="research">Research</a></li>
+      <li><a href="#impact" data-route="impact">Mission &amp; Impact</a></li>
+      <li><a href="#collaborate" data-route="collaborate">Get Involved</a></li>
+    </ul>
+    <a class="nav-cta" href="#collaborate:contact" data-route="collaborate">Partner with us</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn"><span></span></button>
+  </nav>
+</header>
+<div id="app">
+<main class="route" id="route-home" data-route="home">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow hero-eyebrow reveal"><span class="tick">&#9632;</span>A five-year research initiative</div>
+        <h1 class="display reveal">We can grow food<br>that <span class="serif-em">rebuilds</span> the earth.</h1>
+        <p class="lede reveal">For the first time, we can grow corn and wheat on topsoil measured in feet — restoring soil, safeguarding water, and improving our health, while making farming work for farmers, investors, and the people who eat. Loam is the research to prove it, crop by crop, inch by inch.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-gold" href="#research" data-route="research">See the research<span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="#impact" data-route="impact">Why now</a>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        
+<svg class="hero-profile" viewBox="0 0 420 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross-section of ultra-deep living topsoil with deep-rooted wheat, marked in depth from zero to forty-eight inches">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A2114"/><stop offset="1" stop-color="#241A11"/>
+    </linearGradient>
+    <linearGradient id="hA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A3620"/><stop offset="1" stop-color="#3A2A18"/>
+    </linearGradient>
+    <linearGradient id="hB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7A5733"/><stop offset="1" stop-color="#9A6A3C"/>
+    </linearGradient>
+    <linearGradient id="hC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A87045"/><stop offset="1" stop-color="#8A6440"/>
+    </linearGradient>
+  </defs>
+  <!-- frame -->
+  <rect x="80" y="8" width="332" height="584" fill="url(#sky)"/>
+  <!-- horizon O (humus crumb) -->
+  <rect x="80" y="120" width="332" height="26" fill="#2E2114"/>
+  <!-- horizon A : ultra-deep topsoil (the thesis) -->
+  <rect x="80" y="146" width="332" height="250" fill="#3A2A18"/>
+  <rect x="80" y="146" width="332" height="250" fill="url(#hA)" opacity=".5"/>
+  <!-- horizon B -->
+  <rect x="80" y="396" width="332" height="120" fill="url(#hB)"/>
+  <!-- horizon C parent -->
+  <rect x="80" y="516" width="332" height="76" fill="url(#hC)"/>
+  <!-- soil speckle / life -->
+  <g fill="#C9A24B" opacity=".5">
+    <circle cx="140" cy="180" r="2"/><circle cx="210" cy="210" r="1.5"/><circle cx="300" cy="175" r="2.2"/>
+    <circle cx="360" cy="240" r="1.6"/><circle cx="120" cy="260" r="1.8"/><circle cx="250" cy="300" r="2"/>
+    <circle cx="330" cy="330" r="1.5"/><circle cx="180" cy="350" r="2.1"/><circle cx="280" cy="370" r="1.7"/>
+  </g>
+  <g stroke="#7A9A35" stroke-width="1.4" opacity=".55" fill="none">
+    <path d="M150 200c8 6 6 14-2 18"/><path d="M320 280c-8 5-7 13 1 17"/><path d="M200 320c7 5 6 12-1 16"/>
+  </g>
+  <!-- wheat plant above ground -->
+  <g stroke="#7A9A35" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M246 120V44"/>
+    <path d="M246 70c-10-6-16-16-15-28 11 2 18 12 15 28Z" fill="#7A9A35" stroke="none"/>
+    <path d="M246 88c10-6 16-16 15-28-11 2-18 12-15 28Z" fill="#5F7D28" stroke="none"/>
+    <path d="M246 104c-9-5-15-14-14-25 10 2 16 11 14 25Z" fill="#7A9A35" stroke="none"/>
+  </g>
+  <g fill="#C9A24B"><ellipse cx="246" cy="40" rx="5" ry="9"/><ellipse cx="238" cy="50" rx="4" ry="7"/><ellipse cx="254" cy="50" rx="4" ry="7"/></g>
+  <!-- deep root system reaching through every horizon -->
+  <g stroke="#E7D9BC" stroke-width="2.4" fill="none" opacity=".92" stroke-linecap="round">
+    <path d="M246 120c2 40-6 70-2 110s-10 80-4 130 0 90-2 122"/>
+    <path d="M244 190c-22 14-34 30-40 60"/>
+    <path d="M248 230c26 12 40 30 46 64"/>
+    <path d="M243 300c-20 16-28 36-30 70"/>
+    <path d="M249 360c20 14 28 34 30 66"/>
+    <path d="M245 440c-14 14-18 30-18 56"/>
+    <path d="M247 470c14 12 18 28 16 48"/>
+  </g>
+  <g stroke="#E7D9BC" stroke-width="1.2" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M206 250c-14 6-20 16-22 30"/><path d="M292 294c14 6 18 16 18 30"/>
+    <path d="M215 374c-12 6-16 14-16 26"/><path d="M279 426c10 6 14 14 12 24"/>
+  </g>
+  <!-- depth ruler -->
+  <g font-family="'IBM Plex Mono',monospace" font-size="13" fill="#F1E9D8">
+    <line x1="64" y1="120" x2="64" y2="592" stroke="#C9A24B" stroke-width="1.4"/>
+    <g stroke="#C9A24B" stroke-width="1.4">
+      <line x1="58" y1="120" x2="70" y2="120"/><line x1="58" y1="238" x2="70" y2="238"/>
+      <line x1="58" y1="356" x2="70" y2="356"/><line x1="58" y1="474" x2="70" y2="474"/>
+      <line x1="58" y1="592" x2="70" y2="592"/>
+    </g>
+    <text x="52" y="124" text-anchor="end">0"</text>
+    <text x="52" y="242" text-anchor="end">12"</text>
+    <text x="52" y="360" text-anchor="end">24"</text>
+    <text x="52" y="478" text-anchor="end">36"</text>
+    <text x="52" y="588" text-anchor="end">48"</text>
+  </g>
+  <!-- horizon labels -->
+  <g font-family="'IBM Plex Mono',monospace" font-size="11" fill="#F1E9D8" opacity=".8">
+    <text x="396" y="138" text-anchor="end">O</text>
+    <text x="396" y="270" text-anchor="end">A &mdash; living topsoil</text>
+    <text x="396" y="460" text-anchor="end">B</text>
+    <text x="396" y="560" text-anchor="end">C</text>
+  </g>
+</svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE THESIS -->
+<section class="section">
+  <div class="wrap">
+    <div class="grid-12" style="row-gap:0">
+      <div style="grid-column:1 / span 5">
+        <div class="eyebrow reveal"><span class="tick">&#9632;</span>The forest</div>
+        <h2 class="h-sec mt-s reveal">Enough food.<br>Now, food grown well.</h2>
+      </div>
+      <div style="grid-column:7 / span 6" class="reveal">
+        <p class="lede">Over the last sixty years we learned to grow enough food to feed everyone. The next question is harder: how do we grow food <span class="serif-em">well</span> — in a way that restores soil, safeguards water, improves our health, and still reaches everyone who needs it?</p>
+        <p class="mt-s measure">Rice, wheat, and corn supply 51% of the calories humans consume. Change how even one of them is grown and you have the leverage to change all of industrial agriculture. History is clear: once 2–3% of an industry shifts, capital floods to the disruptive approach. We intend to grow that 2–3%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE ACTIONS -->
+<section class="section-sm">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="margin-bottom:34px"><span class="tick">&#9632;</span>What it takes &mdash; three actions</div>
+    <div class="cards c3">
+      <div class="card reveal">
+        <div class="knum">01 / Library</div>
+        <h3>Fingerprint the world's best soils</h3>
+        <p>Build an open genetic and biochemical library of the planet's most productive soils — so we know what makes living soil work, and for which crops.</p>
+      </div>
+      <div class="card reveal">
+        <div class="knum">02 / Depth</div>
+        <h3>Prove ultra-deep topsoil</h3>
+        <p>Validate that growing corn and wheat on two, three, and four feet of topsoil radically improves productivity and all but eliminates the need for inputs.</p>
+      </div>
+      <div class="card reveal">
+        <div class="knum">03 / Rebuild</div>
+        <h3>Build soil, fast</h3>
+        <p>Validate methods to rebuild topsoil at a rate of inches — if not feet — per year, using local feedstocks and modern earth-moving and robotics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG STAT BAND -->
+<section class="section deep">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="eyebrow"><span class="tick">&#9632;</span>The stakes</div>
+        <h2 class="h-sec mt-s">We are nearer a tipping point than most of agriculture admits.</h2>
+        <p class="lede mt-s">Soil is eroding faster than it forms, pollinators are collapsing, and farming loses money almost everywhere it is practiced. Each of these is also an opening — a system primed to move if someone proves the alternative works.</p>
+        <a class="btn btn-gold mt-m" href="#impact" data-route="impact">Read the full case<span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="reveal">
+        <div class="stat-row">
+          <div class="stat"><div class="num">57.6<span class="u">B&nbsp;t</span></div><div class="lab">Metric tons of US topsoil lost to erosion since tilling began ~160 years ago</div></div>
+          <div class="stat"><div class="num">~75<span class="u">%</span></div><div class="lab">Decline in flying-pollinator levels over the last 27 years</div></div>
+          <div class="stat"><div class="num">88<span class="u">%</span></div><div class="lab">Of US surface water &amp; watersheds that contain pesticides</div></div>
+          <div class="stat"><div class="num">26<span class="u">/48</span></div><div class="lab">Years Iowa corn farmers lost money &mdash; even with subsidies</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE FOUR PARTS / NAV -->
+<section class="section">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:60ch;margin-inline:auto">
+      <div class="eyebrow" style="justify-content:center"><span class="tick">&#9632;</span>How the work grows</div>
+      <h2 class="h-sec mt-s">A forest, from the roots up</h2>
+      <p class="lede mt-s">Our proposal is organized the way a plant grows — from the whole forest down to the chlorophyll that does the work. Follow it in any order.</p>
+    </div>
+    <div class="cards c3 mt-l">
+      <a class="card reveal" href="#research" data-route="research" style="text-decoration:none">
+        <div class="knum">The trees / Why now</div>
+        <h3>Research Program<span class="arr" aria-hidden="true">&rarr;</span></h3>
+        <p>Three parallel streams — deep-soil growing trials, soil-building methods, and global soil fingerprinting — with measured milestones across five years.</p>
+      </a>
+      <a class="card reveal" href="#impact" data-route="impact" style="text-decoration:none">
+        <div class="knum">The roots / The case</div>
+        <h3>Mission &amp; Impact<span class="arr" aria-hidden="true">&rarr;</span></h3>
+        <p>Why fingerprint soil, rebuild topsoil, retire pesticides, and remake farm economics — now. The evidence, the risk of inaction, and the opportunity.</p>
+      </a>
+      <a class="card reveal" href="#collaborate" data-route="collaborate" style="text-decoration:none">
+        <div class="knum">The chlorophyll / The work</div>
+        <h3>Get Involved<span class="arr" aria-hidden="true">&rarr;</span></h3>
+        <p>The team and partners, the budget, and the ways farmers, researchers, funders, and corporates can help seed the change that is coming.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ECON PULLQUOTE -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="eyebrow"><span class="tick">&#9632;</span>The unit economics</div>
+        <p class="pull mt-s">Reframe farming as growing <span class="hl">productive land and ultra-deep topsoil</span>, and it performs like our most successful hedge funds.</p>
+      </div>
+      <div class="reveal">
+        <p class="lede">One 30-yard truck of organic topsoil sells for $900–$1,500. It takes roughly 54 tri-axle loads to add a single foot of topsoil to an acre — $50,000–$80,000 of value, grown in place.</p>
+        <p class="mt-s">Treated this way, topsoil isn't overhead. It is a high-yield crop in its own right. Transform low-quality farmland in under five years and the implied annual return approaches 43% — a number that rewards patient capital and restores the land at the same time.</p>
+        <a class="btn btn-gold mt-m" href="#collaborate:budget" data-route="collaborate">See the model<span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-band">
+  <div class="wrap center" style="max-width:62ch;margin-inline:auto">
+    <h2 class="h-sec reveal">Help us grow the first 2–3%.</h2>
+    <p class="lede mt-s reveal">More than $1 trillion of US farmland will change hands in the next twenty years. That transfer will either entrench the old system or seed the new one. We're building the proof — and the team — to make it the latter.</p>
+    <div class="hero-cta reveal" style="justify-content:center">
+      <a class="btn btn-fill" href="#collaborate:contact" data-route="collaborate">Partner with us<span class="arr" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#research" data-route="research">Explore the research</a>
+    </div>
+  </div>
+</section>
+</main>
+<main class="route" id="route-research" data-route="research" hidden>
+<!-- PAGE HERO -->
+<section class="phero">
+  
+<svg class="phero-rail" viewBox="0 0 84 600" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="44" y="0" width="40" height="160" fill="#2E2114"/>
+  <rect x="44" y="160" width="40" height="220" fill="#3A2A18"/>
+  <rect x="44" y="380" width="40" height="120" fill="#7A5733"/>
+  <rect x="44" y="500" width="40" height="100" fill="#A87045"/>
+  <g stroke="#C9A24B" stroke-width="1.2">
+    <line x1="20" y1="40" x2="84" y2="40"/><line x1="20" y1="160" x2="84" y2="160"/>
+    <line x1="20" y1="280" x2="84" y2="280"/><line x1="20" y1="400" x2="84" y2="400"/>
+    <line x1="20" y1="520" x2="84" y2="520"/>
+  </g>
+  <g font-family="'IBM Plex Mono',monospace" font-size="9" fill="#C9A24B" text-anchor="end">
+    <text x="14" y="44">0"</text><text x="14" y="164">12"</text><text x="14" y="284">24"</text>
+    <text x="14" y="404">36"</text><text x="14" y="524">48"</text>
+  </g>
+  <path d="M64 8c2 60-4 120 0 200s-6 160 0 240" stroke="#E7D9BC" stroke-width="1.6" fill="none" opacity=".7"/>
+</svg>
+  <div class="wrap phero-inner">
+    <div class="eyebrow reveal" style="color:var(--wheat)"><span class="tick">&#9632;</span>The trees &mdash; why now, and how</div>
+    <h1 class="display reveal" style="margin-top:1rem">The research<br>program</h1>
+    <p class="lede reveal">The work begins with three parallel streams that feed one another: growing core crops on ultra-deep topsoil, learning to build that topsoil fast, and fingerprinting the world's most productive soils. Every stream is built to produce measured, defensible answers.</p>
+  </div>
+</section>
+
+<!-- INTRO + MEASURE -->
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="eyebrow"><span class="tick">&#9632;</span>The shape of the work</div>
+        <h2 class="h-sec mt-s">Three streams, one system</h2>
+        <p class="lede mt-s">We partner with ten of the most successful organic corn and wheat farmers in the world. Each becomes a working laboratory — running growing trials and soil-building experiments side by side, while a global fingerprinting effort tells us what "productive" actually means at the level of biology and chemistry.</p>
+      </div>
+      <div class="reveal">
+        <div class="stat-row">
+          <div class="stat"><div class="num">10</div><div class="lab">Partner farms &mdash; among the best organic corn &amp; wheat growers worldwide</div></div>
+          <div class="stat"><div class="num">30</div><div class="lab">Test sites at 50&prime; &times; 200&prime;, each split into four experimental sections</div></div>
+          <div class="stat"><div class="num">160<span class="u">/yr</span></div><div class="lab">Soil samples profiled in year one, scaling to 320 per year</div></div>
+          <div class="stat"><div class="num">&lt;$5<span class="u">K</span></div><div class="lab">Cost to produce a detailed genetic map per site</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STREAMS -->
+<section class="section deep" id="streams">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="margin-bottom:40px"><span class="tick">&#9632;</span>The three streams</div>
+
+    <div class="stream reveal">
+      <div class="sx">Stream<b>01</b></div>
+      <div>
+        <h3>Growing on ultra-deep topsoil</h3>
+        <p class="lede" style="color:rgba(241,233,216,.82)">Does depth change everything? Each partner farmer establishes three 50&prime;&times;200&prime; test sites — a sweet variety, an heirloom, and one of their choosing. Every plot is split into four sections: one planted with no amendment, the others built up with two, three, and four feet of added topsoil, all kept at grade.</p>
+        <p style="color:var(--on-dark-dim);margin-top:1em">In years two through four we layer in soil amendments, varieties, and co-planting mixes to handle nutrient cycling, pests, and disease — guided by what the fingerprinting stream reveals.</p>
+        <div class="meas"><span class="chip">economic yield</span><span class="chip">biological yield</span><span class="chip">harvest index</span><span class="chip">crop growth rate</span><span class="chip">water use</span><span class="chip">disease sensitivity</span><span class="chip">CO&#8322; sequestration</span></div>
+      </div>
+    </div>
+
+    <div class="stream reveal">
+      <div class="sx">Stream<b>02</b></div>
+      <div>
+        <h3>Building topsoil, fast</h3>
+        <p class="lede" style="color:rgba(241,233,216,.82)">With the same farmers, we test how to rebuild ultra-deep topsoil on a one-to-five-year timeframe. Two questions drive it: which locally available feedstocks rebuild soil with minimal logistical cost, and which tools and machinery let us do it at scale.</p>
+        <p style="color:var(--on-dark-dim);margin-top:1em">Inputs under evaluation include horse and cow manure, seaweed, duckweed (which in ideal conditions would produce five times Earth's biomass in a year), wood chips, compost, mycelial mats, and straw — chosen in partnership with each farm. From year two, fingerprinting tells us not just which base inputs, but what to add to move soil toward maximum productivity.</p>
+        <div class="meas"><span class="chip">soil genetic &amp; biochemical fingerprint</span><span class="chip">input costs</span><span class="chip">land value</span><span class="chip">time to productive topsoil</span></div>
+      </div>
+    </div>
+
+    <div class="stream reveal">
+      <div class="sx">Stream<b>03</b></div>
+      <div>
+        <h3>Fingerprinting the world's best soils</h3>
+        <p class="lede" style="color:rgba(241,233,216,.82)">The most exciting stream. Working with teams at UC Davis and Zhejiang University, we fingerprint the most productive corn and wheat soils on Earth — 32 samples each in year one — alongside 32 samples of unproductive soils and 32 of the most biologically active soils, to point us where to look next.</p>
+        <p style="color:var(--on-dark-dim);margin-top:1em">From years two to five, this becomes an open-source library of genetic and biochemical data for the world's soils that any researcher can reference. We have identified less than 1% of the species living in soil — yet soil supports roughly 60% of all species. Machine-learning models let us learn what genetic profiles make soil productive, and in what context, even before we can name every organism.</p>
+        <div class="meas"><span class="chip">porosity</span><span class="chip">stability</span><span class="chip">earthworm count</span><span class="chip">water &amp; nutrient holding</span><span class="chip">infiltration rate</span><span class="chip">bacterial phyla</span><span class="chip">metabolic profile</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODS / TECH -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="margin-bottom:34px"><span class="tick">&#9632;</span>Why it's possible now</div>
+    <div class="cards c3">
+      <div class="card reveal">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 6v12M32 6v12M16 30v12M32 30v12"/><path d="M16 12c4 3 12 3 16 0M16 36c4-3 12-3 16 0" stroke-linecap="round"/><circle cx="24" cy="24" r="3"/></svg>
+        <h3>Soil sequencing, finally affordable</h3>
+        <p>DNA sequencing has fallen in cost faster than Moore's Law. Using T-RFLP, PCR-DGGE, ARISA and related tools, we can produce a detailed genetic map of a site for under $5,000 — making global fingerprinting feasible for the first time.</p>
+      </div>
+      <div class="card reveal">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="28" width="36" height="14" rx="2"/><path d="M12 28V18a6 6 0 016-6h4M30 12h4a6 6 0 016 6v10" stroke-linecap="round"/><circle cx="14" cy="35" r="2.5"/><circle cx="34" cy="35" r="2.5"/></svg>
+        <h3>Earth-moving at industrial scale</h3>
+        <p>Topsoil is only ~5% organic material, so it can be built largely from in-situ B-horizon material plus intelligent amendments. Modern robotics and automated earth-moving make rebuilding one to two feet at a time — in as little as one to five years — a real industrial process.</p>
+      </div>
+      <div class="card reveal">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="4"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4" stroke-linecap="round"/></svg>
+        <h3>Models that learn from biology</h3>
+        <p>We may not know immediately which organism does what — but ML models can learn which genetic and metabolic profiles make soil productive, and in which contexts, turning an unknown microbiome into actionable guidance for each crop and site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES -->
+<section class="section dark" id="milestones">
+  <div class="wrap">
+    <div class="split" style="align-items:start">
+      <div class="reveal" style="position:sticky;top:96px">
+        <div class="eyebrow"><span class="tick">&#9632;</span>The leaves &mdash; outcomes</div>
+        <h2 class="h-sec mt-s">What we will know,<br>and by when</h2>
+        <p class="lede mt-s">The budget is designed to maximize certainty at each phase — so that every conclusion we draw is sound before we build on it.</p>
+      </div>
+      <div class="reveal">
+        <div class="miles">
+          <div class="mile">
+            <div class="yr">Years 1&ndash;3</div>
+            <div>
+              <h3>Milestone 1 &mdash; Depth &amp; fingerprint</h3>
+              <p>We will know exactly how deep topsoil must be, and what chemical, biological, and genetic fingerprint it needs, to maximize productivity for corn and wheat — and how to rebuild topsoil on timeframes short enough to matter and economically viable.</p>
+            </div>
+          </div>
+          <div class="mile">
+            <div class="yr">Years 4&ndash;5</div>
+            <div>
+              <h3>Milestone 2 &mdash; Annual mixes</h3>
+              <p>We will have a set of annual cropping mixes that match the Land Institute's perennial polyculture results for pest and disease management and nutrient cycling — adaptable to the crops the world already grows at scale.</p>
+            </div>
+          </div>
+          <div class="mile">
+            <div class="yr">End of year 5</div>
+            <div>
+              <h3>Milestone 3 &mdash; The investment vehicle</h3>
+              <p>We will identify land that is an ideal investment vehicle based on the research — the place to change how 2&ndash;3% of US corn and wheat are grown, and seed the change that is coming.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-band">
+  <div class="wrap center" style="max-width:60ch;margin-inline:auto">
+    <h2 class="h-sec reveal">Bring a field, a lab, or a question.</h2>
+    <p class="lede mt-s reveal">The streams are designed to welcome collaborators — farmers with land to trial, researchers with soils to fingerprint, and partners building the machinery to scale.</p>
+    <div class="hero-cta reveal" style="justify-content:center">
+      <a class="btn btn-fill" href="#collaborate:paths" data-route="collaborate">Find your way in<span class="arr" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#impact" data-route="impact">Why this matters</a>
+    </div>
+  </div>
+</section>
+</main>
+<main class="route" id="route-impact" data-route="impact" hidden>
+<!-- PAGE HERO -->
+<section class="phero">
+  
+<svg class="phero-rail" viewBox="0 0 84 600" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="44" y="0" width="40" height="160" fill="#2E2114"/>
+  <rect x="44" y="160" width="40" height="220" fill="#3A2A18"/>
+  <rect x="44" y="380" width="40" height="120" fill="#7A5733"/>
+  <rect x="44" y="500" width="40" height="100" fill="#A87045"/>
+  <g stroke="#C9A24B" stroke-width="1.2">
+    <line x1="20" y1="40" x2="84" y2="40"/><line x1="20" y1="160" x2="84" y2="160"/>
+    <line x1="20" y1="280" x2="84" y2="280"/><line x1="20" y1="400" x2="84" y2="400"/>
+    <line x1="20" y1="520" x2="84" y2="520"/>
+  </g>
+  <g font-family="'IBM Plex Mono',monospace" font-size="9" fill="#C9A24B" text-anchor="end">
+    <text x="14" y="44">0"</text><text x="14" y="164">12"</text><text x="14" y="284">24"</text>
+    <text x="14" y="404">36"</text><text x="14" y="524">48"</text>
+  </g>
+  <path d="M64 8c2 60-4 120 0 200s-6 160 0 240" stroke="#E7D9BC" stroke-width="1.6" fill="none" opacity=".7"/>
+</svg>
+  <div class="wrap phero-inner">
+    <div class="eyebrow reveal" style="color:var(--wheat)"><span class="tick">&#9632;</span>The roots &mdash; the case</div>
+    <h1 class="display reveal" style="margin-top:1rem">Why a next<br>agriculture, now</h1>
+    <p class="lede reveal">Four forces are converging. Soil biology is finally legible, topsoil is eroding past safe limits, pesticides are reaching our water and our bodies, and the economics of farming have broken almost everywhere. Each is a reason to act — and an opening to act through.</p>
+  </div>
+</section>
+
+<!-- MISSION STATEMENT -->
+<section class="section">
+  <div class="wrap">
+    <div class="grid-12">
+      <div style="grid-column:1 / span 4">
+        <div class="eyebrow reveal"><span class="tick">&#9632;</span>The mission</div>
+      </div>
+      <div style="grid-column:5 / span 8" class="reveal">
+        <p class="pull">Grow the crops the world relies on in a way that <span class="hl">rebuilds topsoil, retires pesticides, and works for everyone</span> — farmer, investor, and eater alike.</p>
+        <p class="lede mt-m measure">Concretely: aggressively rebuild topsoil one, two, three feet at a time; eliminate the need for pesticides, herbicides, and the majority of fertilizers; and establish a new economic model for agriculture. We have a template to work from — half a century of work by The Land Institute and Wes Jackson — and, for the first time, the tools to make it scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW 1: SOIL BIOLOGY -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="tag-pill" style="color:var(--wheat);border-color:rgba(241,233,216,.3)">Why fingerprint soil now</div>
+        <h2 class="h-sec mt-s">Our soils are an unknown we can finally read.</h2>
+        <p class="lede mt-s">We have identified less than 1% of the species living in soil and what they do — a blind spot that matters, because soil supports roughly 60% of all species: 90% of the world's fungi, 86% of plants, 40% of bacteria. Sequencing costs have collapsed, and a market is waiting.</p>
+      </div>
+      <div>
+        <div class="stat-row">
+          <div class="stat"><div class="num">&lt;1<span class="u">%</span></div><div class="lab">Of soil species identified to date, with their function</div></div>
+          <div class="stat"><div class="num">60<span class="u">%</span></div><div class="lab">Of all species that soil supports</div></div>
+          <div class="stat"><div class="num">$215<span class="u">B</span></div><div class="lab">2023 global fertilizer market &mdash; ~2% of global energy use</div></div>
+          <div class="stat"><div class="num">$93<span class="u">B</span></div><div class="lab">Projected 2032 pesticide market, up from $45B in 2022</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW 2: TOPSOIL -->
+<section class="section">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="split-media reveal">
+        <div class="stat-row" style="background:var(--line)">
+          <div class="stat"><div class="num">14&rarr;6<span class="u">in</span></div><div class="lab">Iowa's topsoil depth, then versus now (from 14&ndash;18&Prime; to 6&ndash;8&Prime;)</div></div>
+          <div class="stat"><div class="num">20&ndash;40<span class="u">%</span></div><div class="lab">Topsoil lost across most industrial farming regions</div></div>
+          <div class="stat"><div class="num">$3<span class="u">B/yr</span></div><div class="lab">Estimated erosion impact in the US Midwest alone</div></div>
+          <div class="stat"><div class="num">$50&ndash;80<span class="u">K</span></div><div class="lab">Value of one foot of topsoil added to a single acre</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="tag-pill">Why rebuild topsoil now</div>
+        <h2 class="h-sec mt-s">A foot of soil is worth more than the crop on top of it.</h2>
+        <p class="lede mt-s">More than 57.6 billion metric tons of US topsoil has eroded since tilling began. We are nearing a tipping point — yet for perhaps the first time, the equipment and cross-disciplinary knowledge exist to rebuild it at industrial scale.</p>
+        <p class="mt-s measure">Because topsoil is only about 5% organic material, it can be built largely from in-situ subsoil plus intelligent amendments. Grown this way, soil isn't a cost of farming — it is a high-yield crop in its own right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW 3: PESTICIDES -->
+<section class="section deep">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:62ch;margin-inline:auto">
+      <div class="tag-pill" style="color:var(--wheat);border-color:rgba(241,233,216,.3)">Why retire pesticides now</div>
+      <h2 class="h-sec mt-s">The risk of inaction reaches our water, our pollinators, and our bodies.</h2>
+      <p class="lede mt-s">It was once believed pesticides would not reach groundwater. Infiltration simply took time. Today they are nearly everywhere we look — and only 1% of US agricultural land is organic, which means we are running an experiment with unknown costs on 98% of our land and people.</p>
+    </div>
+    <div class="stat-row mt-l reveal">
+      <div class="stat"><div class="num">88<span class="u">%</span></div><div class="lab">Of US surface water &amp; watersheds containing pesticides; 12% at toxic levels</div></div>
+      <div class="stat"><div class="num">41<span class="u">%</span></div><div class="lab">Of US wells with pesticides or degraded components present</div></div>
+      <div class="stat"><div class="num">96<span class="u">%</span></div><div class="lab">Decline in some bumblebee populations; honeybees down 30&ndash;40%</div></div>
+      <div class="stat"><div class="num">$58<span class="u">T</span></div><div class="lab">Annual ecosystem &amp; economic value of fresh water &mdash; ~60% of global GDP</div></div>
+    </div>
+    <p class="note center mt-m reveal" style="color:var(--on-dark-dim)">Our bodies hold roughly 3.8&times;10&sup1;&sup3; bacterial cells alongside 3.0&times;10&sup1;&sup3; human cells. Autoimmune disease rates are rising 3&ndash;12% a year, and a growing body of research shows pesticides substantially affect the gut microbiome.</p>
+  </div>
+</section>
+
+<!-- WHY NOW 4: ECONOMICS -->
+<section class="section">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="tag-pill">Why a new farm model now</div>
+        <h2 class="h-sec mt-s">Farming is unprofitable almost everywhere — and about to change hands.</h2>
+        <p class="lede mt-s">In Iowa, one of the most productive and high-tech regions on Earth, corn farmers lost money even with subsidies for 26 of the last 48 years. The human toll elsewhere is staggering. But leverage is concentrated, and a vast transfer of land is coming.</p>
+        <ul class="kicker-list mt-m">
+          <li><span class="dot"></span><div><b>$1T+ of farmland</b> will change hands in the next 20 years — 370M acres, ~40% of US farmland. It will entrench the old system or seed the new one.</div></li>
+          <li><span class="dot"></span><div><b>1% of farms</b> own or manage 70% of agricultural land globally — so if a handful of major buyers shift how they operate, the impact is massive and can be pre-negotiated.</div></li>
+        </ul>
+      </div>
+      <div class="split-media reveal">
+        <div class="stat-row">
+          <div class="stat"><div class="num">26<span class="u">/48</span></div><div class="lab">Years Iowa corn farmers lost money, even with subsidies</div></div>
+          <div class="stat"><div class="num">370<span class="u">M ac</span></div><div class="lab">US farmland changing hands within 20 years</div></div>
+          <div class="stat"><div class="num">70<span class="u">%</span></div><div class="lab">Of global ag land owned or managed by just 1% of farms</div></div>
+          <div class="stat"><div class="num">12<span class="u">%</span></div><div class="lab">Of global land controlled by smallholder farmers</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT VISION / ECON -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:54ch;margin-inline:auto">
+      <div class="eyebrow" style="justify-content:center"><span class="tick">&#9632;</span>The opportunity</div>
+      <h2 class="h-sec mt-s">Philanthropy that grows in value</h2>
+    </div>
+    <div class="split mt-l" style="align-items:center">
+      <div class="reveal">
+        <p class="lede">Low-quality farmland is worth $500–$1,000 an acre; high-quality farmland, $3,000–$7,000. Transform land in under five years and the implied annual return approaches 43% — assuming crop value covers the amendments, so that the asset truly growing in value is the soil itself.</p>
+        <p class="mt-s">For reference, from 1988–2005 the Medallion Fund returned about 39% after fees, among the most successful hedge funds ever. Here, the return comes from rebuilding the ground beneath our feet — an investment that is also an act of restoration.</p>
+      </div>
+      <div class="reveal">
+        <div class="stat-row">
+          <div class="stat"><div class="num">~43<span class="u">%</span></div><div class="lab">Implied annual return from transforming low-quality farmland in &lt;5 years</div></div>
+          <div class="stat"><div class="num">$50&rarr;300<span class="u">M</span></div><div class="lab">Value of 100,000 acres of low-quality land, five years on</div></div>
+          <div class="stat"><div class="num">2&ndash;3<span class="u">%</span></div><div class="lab">Share of a crop that, once changed, pulls the rest of the industry with it</div></div>
+          <div class="stat"><div class="num">20<span class="u">&times;</span></div><div class="lab">Productivity gains of the last two centuries &mdash; kept, not ceded</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-band">
+  <div class="wrap center" style="max-width:60ch;margin-inline:auto">
+    <h2 class="h-sec reveal">Sow the seeds of a sustainable agriculture.</h2>
+    <p class="lede mt-s reveal">By deepening our understanding of how topsoil forms, we can build a model where large corporations and smallholder farmers alike profit from restoring the land — without ceding the gains that fed the world.</p>
+    <div class="hero-cta reveal" style="justify-content:center">
+      <a class="btn btn-fill" href="#collaborate:contact" data-route="collaborate">Get involved<span class="arr" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#research" data-route="research">See the research</a>
+    </div>
+  </div>
+</section>
+</main>
+<main class="route" id="route-collaborate" data-route="collaborate" hidden>
+<!-- PAGE HERO -->
+<section class="phero">
+  
+<svg class="phero-rail" viewBox="0 0 84 600" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="44" y="0" width="40" height="160" fill="#2E2114"/>
+  <rect x="44" y="160" width="40" height="220" fill="#3A2A18"/>
+  <rect x="44" y="380" width="40" height="120" fill="#7A5733"/>
+  <rect x="44" y="500" width="40" height="100" fill="#A87045"/>
+  <g stroke="#C9A24B" stroke-width="1.2">
+    <line x1="20" y1="40" x2="84" y2="40"/><line x1="20" y1="160" x2="84" y2="160"/>
+    <line x1="20" y1="280" x2="84" y2="280"/><line x1="20" y1="400" x2="84" y2="400"/>
+    <line x1="20" y1="520" x2="84" y2="520"/>
+  </g>
+  <g font-family="'IBM Plex Mono',monospace" font-size="9" fill="#C9A24B" text-anchor="end">
+    <text x="14" y="44">0"</text><text x="14" y="164">12"</text><text x="14" y="284">24"</text>
+    <text x="14" y="404">36"</text><text x="14" y="524">48"</text>
+  </g>
+  <path d="M64 8c2 60-4 120 0 200s-6 160 0 240" stroke="#E7D9BC" stroke-width="1.6" fill="none" opacity=".7"/>
+</svg>
+  <div class="wrap phero-inner">
+    <div class="eyebrow reveal" style="color:var(--wheat)"><span class="tick">&#9632;</span>The chlorophyll &mdash; the work</div>
+    <h1 class="display reveal" style="margin-top:1rem">Get involved</h1>
+    <p class="lede reveal">This work sits at the intersection of local and global, biological and chemical, human and technical — and it plays to the strengths of each. Here is the team doing it, what it costs, and the ways to help.</p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="tick">&#9632;</span>The core team</div>
+    <h2 class="h-sec mt-s reveal">A team with deep roots</h2>
+    <p class="lede mt-s measure reveal">Pulled from industry, academia, and the best think-and-do tanks in agriculture — assembled around a single five-year goal.</p>
+    <div class="team-grid mt-l reveal">
+      <div class="person"><div class="role">Founder</div><h4>Anna</h4><p>Founded Mobi.ai, a human-collaborative AI company, out of MIT after a degree in biomimetic design and engineering.</p></div>
+      <div class="person"><div class="role">Carbon &amp; soil</div><h4>Calla Rose Ostrander</h4><p>Worked closely with the Marin Carbon Project; a former peer at RMI.</p></div>
+      <div class="person"><div class="role">Systems &amp; mapping</div><h4>Dawn Danby</h4><p>Led sustainability at Autodesk; mapped the most impactful regenerative-ag groups working today.</p></div>
+      <div class="person"><div class="role">Living systems</div><h4>Allison Houghton</h4><p>Worked at the Lincoln Food Project and co-founded the MIT Greenhouse Project, merging Wes Jackson with John &amp; Jonathon Todd's living-machine work.</p></div>
+      <div class="person"><div class="role">Farming</div><h4>Todd Koons</h4><p>Fifth-generation farmer who has worked on 40+ organic ag companies — including the one that became Earthbound — and managed some of the largest, most productive organic farms in the world.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="tick">&#9632;</span>Partner institutions</div>
+    <h2 class="h-sec mt-s reveal">The network doing the work</h2>
+    <div class="partner-grid mt-l reveal">
+      <div class="partner"><div class="pm">3 researchers + 4 farmers</div><div class="pn">The Land Institute &amp; Network</div><p>Half a century pioneering sustainable agriculture, with one of the deepest networks of experimental farmers globally — applying their work to corn, rice, and wheat across four regions.</p></div>
+      <div class="partner"><div class="pm">2 people</div><div class="pn">Rocky Mountain Institute</div><p>A storied think-and-do tank. With RMI we build the policy framework and practical path to turn Bayer, Cargill, ADM and others into change agents rather than adversaries.</p></div>
+      <div class="partner"><div class="pm">4 + 2 people</div><div class="pn">UC Davis &amp; Sunpower Farm</div><p>Russell Ranch is a 300-acre UC Davis research facility expert in soil fingerprinting and applied research; Sunpower is a 65-acre sustainable farm outside DC.</p></div>
+      <div class="partner"><div class="pm">4 people</div><div class="pn">Zhejiang University</div><p>Bin Ma's Institute of Soil &amp; Water Resources authored one of the very few papers that genuinely fingerprints the genetic biodiversity of soil.</p></div>
+      <div class="partner"><div class="pm">Equipment</div><div class="pn">Mahindra &amp; Mahindra</div><p>Specialty-equipment partner to design and build the custom machines that automate establishing ultra-deep topsoil.</p></div>
+      <div class="partner"><div class="pm">Ag-tech allies</div><div class="pn">The frontier bench</div><p>Close collaborators across precision-farming robots, tissue culturing, soil sensors, and soil microbiology — the cutting edge, on call.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section class="section deep" id="budget">
+  <div class="wrap">
+    <div class="split" style="align-items:end">
+      <div class="reveal">
+        <div class="eyebrow"><span class="tick">&#9632;</span>The five-year budget</div>
+        <h2 class="h-sec mt-s">Built for certainty<br>at every phase</h2>
+      </div>
+      <div class="reveal"><p class="lede" style="color:var(--on-dark-dim)">Roughly $4.6M in year one, scaling as the team prepares the for-profit transition — split between the people doing the work and the materials and lab work to build and fingerprint soil.</p></div>
+    </div>
+
+    <div class="grid-12 mt-l" style="row-gap:48px">
+      <div style="grid-column:1 / span 12">
+        <h3 class="h-sub reveal" style="color:var(--wheat);margin-bottom:18px">Team budget</h3>
+        <div class="budget-wrap reveal">
+          <table class="budget">
+            <thead><tr><th>Line</th><th>USD / yr</th><th>Year 1</th><th>Year 2</th><th>Years 3&ndash;4</th></tr></thead>
+            <tbody>
+              <tr><td>Core team</td><td>200,000</td><td>200,000</td><td>400,000</td><td>1,000,000</td></tr>
+              <tr><td>AI / ML pod</td><td>225,000</td><td>225,000</td><td>450,000</td><td>450,000</td></tr>
+              <tr><td>Todd Koons</td><td>250,000</td><td>62,500</td><td>125,000</td><td>250,000</td></tr>
+              <tr><td>Land Institute</td><td>150,000</td><td>&mdash;</td><td>450,000</td><td>450,000</td></tr>
+              <tr><td>Rocky Mountain Institute</td><td>175,000</td><td>350,000</td><td>350,000</td><td>350,000</td></tr>
+              <tr><td>UC Davis</td><td>200,000</td><td>600,000</td><td>600,000</td><td>600,000</td></tr>
+              <tr><td>Zhejiang University</td><td>134,000</td><td>402,000</td><td>268,000</td><td>268,000</td></tr>
+              <tr><td>Deep-soil farmers (&times;10)</td><td>50,000</td><td>500,000</td><td>500,000</td><td>500,000</td></tr>
+            </tbody>
+            <tfoot><tr><td>Team total</td><td></td><td>$2,339,500</td><td>$3,143,000</td><td>$3,868,000</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <div style="grid-column:1 / span 12">
+        <h3 class="h-sub reveal" style="color:var(--wheat);margin-bottom:18px">Materials &amp; lab budget</h3>
+        <div class="budget-wrap reveal">
+          <table class="budget">
+            <thead><tr><th>Line</th><th>USD / unit</th><th>Year 1</th><th>Year 2</th><th>Years 3&ndash;4</th></tr></thead>
+            <tbody>
+              <tr><td>Ground prep</td><td>10,000</td><td>300,000</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td>Organic topsoil</td><td>15,000</td><td>450,000</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td>Seed, irrigation, etc.</td><td>12,000</td><td>360,000</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td>Soil-building site prep</td><td>10,000</td><td>100,000</td><td>300,000</td><td>300,000</td></tr>
+              <tr><td>Horizon-B amendments</td><td>24,300</td><td>243,000</td><td>729,000</td><td>729,000</td></tr>
+              <tr><td>Soil profiling</td><td>5,000</td><td>800,000</td><td>1,600,000</td><td>1,600,000</td></tr>
+            </tbody>
+            <tfoot><tr><td>Materials total</td><td></td><td>$2,253,000</td><td>$2,629,000</td><td>$2,629,000</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATHS TO GET INVOLVED -->
+<section class="section" id="paths">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:56ch;margin-inline:auto">
+      <div class="eyebrow" style="justify-content:center"><span class="tick">&#9632;</span>Ways in</div>
+      <h2 class="h-sec mt-s">Four ways to seed the change</h2>
+    </div>
+    <div class="paths mt-l reveal">
+      <div class="path">
+        <div class="pk">For funders &amp; family offices</div>
+        <h3>Fund the proof</h3>
+        <p>Back a five-year research initiative whose end state is land that has grown measurably in value — philanthropy and investment in the same act. Most successful builders quietly wish to be farmers; here is fertile ground for the next industrial revolution.</p>
+        <a class="lnk" href="#collaborate:contact" data-route="collaborate">Start a conversation<span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="path">
+        <div class="pk">For farmers</div>
+        <h3>Trial a field</h3>
+        <p>Join the partner farms running deep-soil growing trials and soil-building experiments side by side. We fund the work, share every result openly, and design the protocol with you.</p>
+        <a class="lnk" href="#collaborate:contact" data-route="collaborate">Bring your land<span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="path">
+        <div class="pk">For researchers</div>
+        <h3>Fingerprint a soil</h3>
+        <p>Contribute samples and methods to an open-source library of the genetic and biochemical makeup of the world's soils — a reference any researcher can build on.</p>
+        <a class="lnk" href="#collaborate:contact" data-route="collaborate">Join the library<span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="path">
+        <div class="pk">For corporates &amp; ag-tech</div>
+        <h3>Build the machinery</h3>
+        <p>From earth-moving automation to precision robots and soil sensors, help turn rebuilding topsoil into an industrial process — and help the largest players become change agents.</p>
+        <a class="lnk" href="#collaborate:contact" data-route="collaborate">Partner on tooling<span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section deep" id="contact">
+  <div class="wrap">
+    <div class="split" style="align-items:center">
+      <div class="reveal">
+        <div class="eyebrow"><span class="tick">&#9632;</span>Partner with us</div>
+        <h2 class="h-sec mt-s">Let's grow something<br>that lasts.</h2>
+        <p class="lede mt-s" style="color:var(--on-dark-dim)">Tell us how you'd like to be part of it — funding, fields, research, or tooling — and we'll follow up with the relevant team.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="mailto:hello@loam.ag?subject=Partnering%20with%20Loam">Email the team<span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="https://mobi.ai" target="_blank" rel="noopener">Visit Mobi.ai</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="stat-row">
+          <div class="stat"><div class="num">5<span class="u">yr</span></div><div class="lab">Research-and-development horizon to a for-profit model</div></div>
+          <div class="stat"><div class="num">10</div><div class="lab">Partner farms across multiple regions and crops</div></div>
+          <div class="stat"><div class="num">4</div><div class="lab">World-class research institutions already committed</div></div>
+          <div class="stat"><div class="num">1</div><div class="lab">Shared goal &mdash; change how 2&ndash;3% of corn &amp; wheat are grown</div></div>
+        </div>
+        <p class="note mt-m" style="color:var(--on-dark-dim)">Prefer email? Reach us directly at <a href="mailto:hello@loam.ag" style="color:var(--wheat)">hello@loam.ag</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="#home" data-route="home" style="text-decoration:none">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="20" width="30" height="11" rx="2" fill="#6B4E30"/><rect x="1" y="24.5" width="30" height="6.5" rx="2" fill="#3E2C1B"/><path d="M16 21V9" stroke="#7A9A35" stroke-width="2.2" stroke-linecap="round"/><path d="M16 13c-3.4-.3-5.6-2.9-5.4-6.6 3.4.3 5.6 2.9 5.4 6.6Z" fill="#7A9A35"/><path d="M16 11c3-.3 5-2.6 4.8-5.8C17.8 5.5 15.8 7.8 16 11Z" fill="#3F541E"/><circle cx="16" cy="23" r="1.7" fill="#C9A24B"/></svg>
+          <span><span class="name">Loam</span></span>
+        </a>
+        <p class="foot-blurb">A five-year research initiative to grow the world's core crops on ultra-deep, living topsoil — and seed a new economic model for agriculture.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#research" data-route="research">Research Program</a></li>
+          <li><a href="#impact" data-route="impact">Mission &amp; Impact</a></li>
+          <li><a href="#collaborate" data-route="collaborate">Get Involved</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>The Work</h5>
+        <ul>
+          <li><a href="#research:streams" data-route="research">Three Streams</a></li>
+          <li><a href="#research:milestones" data-route="research">Milestones</a></li>
+          <li><a href="#collaborate:team" data-route="collaborate">Team &amp; Partners</a></li>
+          <li><a href="#collaborate:budget" data-route="collaborate">Budget</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="#collaborate:contact" data-route="collaborate">Partner with us</a></li>
+          <li><a href="mailto:hello@loam.ag">hello@loam.ag</a></li>
+          <li><a href="https://mobi.ai" target="_blank" rel="noopener">Mobi.ai</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>&copy; 2025 Loam &middot; Seeding the Farming Renaissance</span>
+      <span>Built on living soil &middot; Acton, MA</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var routes=['home','research','impact','collaborate'];
+  var HEAD_OFFSET=86;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  function observeReveals(root){
+    root.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el);});
+  }
+  var nav=document.getElementById('nav'), btn=document.getElementById('menuBtn');
+  function parse(){
+    var h=(location.hash||'#home').replace(/^#/,'');
+    var p=h.split(':'); var r=p[0]||'home';
+    if(routes.indexOf(r)<0)r='home';
+    return {route:r, anchor:p[1]||null};
+  }
+  function show(route, anchor){
+    routes.forEach(function(r){
+      var el=document.getElementById('route-'+r);
+      if(el){ el.hidden=(r!==route); }
+    });
+    document.querySelectorAll('.navlinks a[data-route]').forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('data-route')===route);
+    });
+    if(nav)nav.classList.remove('open');
+    if(btn)btn.setAttribute('aria-expanded','false');
+    var active=document.getElementById('route-'+route);
+    if(active)observeReveals(active);
+    if(anchor){
+      var t=document.getElementById(anchor);
+      if(t){
+        var y=t.getBoundingClientRect().top+window.pageYOffset-HEAD_OFFSET;
+        window.scrollTo({top:y<0?0:y, behavior:'auto'});
+        return;
+      }
+    }
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+  function route(){ var p=parse(); show(p.route, p.anchor); }
+  window.addEventListener('hashchange', route);
+  if(btn){btn.addEventListener('click', function(){
+    var o=nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o);
+  });}
+  route(); // initial render
+})();
+</script>
+
+</body></html>
